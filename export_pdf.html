@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SmartRecruit AI Pro - PDF Export</title>
+    <style>
+        @page {
+            size: 1280px 720px;
+            margin: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .slide-page {
+            width: 1280px;
+            height: 720px;
+            page-break-after: always;
+            page-break-inside: avoid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-page:last-child {
+            page-break-after: auto;
+        }
+
+        iframe {
+            width: 1280px;
+            height: 720px;
+            border: none;
+            display: block;
+        }
+
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #161616;
+            color: #42be65;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Mono', monospace;
+            z-index: 9999;
+        }
+
+        .loading.hidden {
+            display: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(66, 190, 101, 0.2);
+            border-top-color: #42be65;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .instructions {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, rgba(15, 98, 254, 0.9) 0%, rgba(66, 190, 101, 0.9) 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-family: 'IBM Plex Mono', monospace;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .instructions h2 {
+            margin: 0 0 15px 0;
+            font-size: 1.3rem;
+        }
+
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .instructions button {
+            background: white;
+            color: #0f62fe;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .instructions button:hover {
+            background: #f0f0f0;
+        }
+
+        @media print {
+
+            .instructions,
+            .loading {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div>Loading slides for PDF export...</div>
+        <div style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">Please wait...</div>
+    </div>
+
+    <div class="instructions" id="instructions">
+        <h2>📄 PDF Export Instructions</h2>
+        <p>All 6 slides are loaded and ready to export. Follow these steps:</p>
+        <ol>
+            <li><strong>Click "Ready to Print"</strong> button below</li>
+            <li>Press <strong>Ctrl+P</strong> (or Cmd+P on Mac) to open print dialog</li>
+            <li>Select <strong>"Save as PDF"</strong> or <strong>"Microsoft Print to PDF"</strong> as the printer</li>
+            <li>In print settings:
+                <ul style="margin-top: 5px;">
+                    <li>Set margins to <strong>"None"</strong></li>
+                    <li>Disable headers and footers</li>
+                    <li>Enable background graphics</li>
+                </ul>
+            </li>
+            <li>Click <strong>"Save"</strong> and choose your filename</li>
+        </ol>
+        <button onclick="readyToPrint()">✅ Ready to Print - Open Print Dialog</button>
+    </div>
+
+    <!-- Slide 1 -->
+    <div class="slide-page">
+        <iframe src="slide1.html" id="slide1"></iframe>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide-page">
+        <iframe src="slide2.html" id="slide2"></iframe>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide-page">
+        <iframe src="slide3.html" id="slide3"></iframe>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide-page">
+        <iframe src="slide4.html" id="slide4"></iframe>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide-page">
+        <iframe src="slide5.html" id="slide5"></iframe>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide-page">
+        <iframe src="slide6.html" id="slide6"></iframe>
+    </div>
+
+    <script>
+        let loadedCount = 0;
+        const totalSlides = 6;
+
+        // Wait for all iframes to load
+        const iframes = document.querySelectorAll('iframe');
+        iframes.forEach((iframe, index) => {
+            iframe.onload = function () {
+                loadedCount++;
+                console.log(`Slide ${index + 1} loaded (${loadedCount}/${totalSlides})`);
+
+                if (loadedCount === totalSlides) {
+                    // All slides loaded
+                    setTimeout(() => {
+                        document.getElementById('loading').classList.add('hidden');
+                    }, 500);
+                }
+            };
+        });
+
+        function readyToPrint() {
+            // Hide instructions
+            document.getElementById('instructions').style.display = 'none';
+
+            // Small delay to ensure instructions are hidden
+            setTimeout(() => {
+                window.print();
+            }, 100);
+        }
+
+        // Keyboard shortcut
+        document.addEventListener('keydown', function (e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                readyToPrint();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SmartRecruit AI Pro - Presentation</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #f4f4f4;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            padding: 60px 40px;
+        }
+
+        .mono-font {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #a8a8a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #42be65;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .meta {
+            color: #a8a8a8;
+            font-size: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(15, 98, 254, 0.2) 0%, rgba(66, 190, 101, 0.2) 100%);
+            border: 1px solid rgba(15, 98, 254, 0.4);
+            border-radius: 25px;
+            font-size: 0.85rem;
+            color: #78a9ff;
+            font-family: 'IBM Plex Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .slides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .slide-card {
+            background: linear-gradient(135deg, rgba(38, 38, 38, 0.8) 0%, rgba(30, 30, 30, 0.8) 100%);
+            border: 2px solid #393939;
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0f62fe 0%, #42be65 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .slide-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .slide-card:hover {
+            border-color: #0f62fe;
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(15, 98, 254, 0.3);
+            background: linear-gradient(135deg, rgba(38, 38, 38, 1) 0%, rgba(30, 30, 30, 1) 100%);
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(15, 98, 254, 0.2) 0%, rgba(66, 190, 101, 0.2) 100%);
+            border: 2px solid rgba(15, 98, 254, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #78a9ff;
+        }
+
+        .slide-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(15, 98, 254, 0.15) 0%, rgba(66, 190, 101, 0.15) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #0f62fe;
+            border: 1px solid rgba(15, 98, 254, 0.3);
+        }
+
+        .slide-card:hover .slide-icon {
+            background: linear-gradient(135deg, rgba(15, 98, 254, 0.3) 0%, rgba(66, 190, 101, 0.3) 100%);
+            color: #42be65;
+        }
+
+        .slide-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .slide-description {
+            color: #c6c6c6;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, rgba(15, 98, 254, 0.08) 0%, rgba(66, 190, 101, 0.08) 100%);
+            border: 2px solid rgba(15, 98, 254, 0.2);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 40px;
+        }
+
+        .info-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .info-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #c6c6c6;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list i {
+            color: #42be65;
+            width: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a8a8a8;
+            font-size: 0.9rem;
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #42be65;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">SmartRecruit AI Pro</h1>
+            <p class="subtitle">Intelligent Resume Screening System</p>
+            <p class="meta mono-font">IBM SkillsBuild Winter Certification • Applied Artificial Intelligence</p>
+            <div class="badge">
+                <i class="fas fa-user-graduate mr-2"></i>Vijaykumar • Guru Nanak Khalsa College
+            </div>
+        </div>
+
+        <!-- Slides Grid -->
+        <div class="slides-grid">
+            <!-- Slide 1 -->
+            <a href="slide1.html" class="slide-card">
+                <div class="slide-number">01</div>
+                <div class="slide-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3 class="slide-title">Project Title & Student Details</h3>
+                <p class="slide-description">
+                    Introduction to SmartRecruit AI Pro with student information and project overview.
+                </p>
+            </a>
+
+            <!-- Slide 2 -->
+            <a href="slide2.html" class="slide-card">
+                <div class="slide-number">02</div>
+                <div class="slide-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3 class="slide-title">Problem Statement & Use Case</h3>
+                <p class="slide-description">
+                    Identifying the recruiter fatigue challenge and proposing an AI-powered solution.
+                </p>
+            </a>
+
+            <!-- Slide 3 -->
+            <a href="slide3.html" class="slide-card">
+                <div class="slide-number">03</div>
+                <div class="slide-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3 class="slide-title">AI Approach & Tools Used</h3>
+                <p class="slide-description">
+                    Technical architecture featuring NLP, TF-IDF, and the complete technology stack.
+                </p>
+            </a>
+
+            <!-- Slide 4 -->
+            <a href="slide4.html" class="slide-card">
+                <div class="slide-number">04</div>
+                <div class="slide-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3 class="slide-title">Code Explanation</h3>
+                <p class="slide-description">
+                    Deep dive into the AI engine components and hybrid scoring algorithm.
+                </p>
+            </a>
+
+            <!-- Slide 5 -->
+            <a href="slide5.html" class="slide-card">
+                <div class="slide-number">05</div>
+                <div class="slide-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="slide-title">Output & Results</h3>
+                <p class="slide-description">
+                    Visual analytics dashboard with match scores, skill metrics, and gap analysis.
+                </p>
+            </a>
+
+            <!-- Slide 6 -->
+            <a href="slide6.html" class="slide-card">
+                <div class="slide-number">06</div>
+                <div class="slide-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 class="slide-title">Learning Outcomes</h3>
+                <p class="slide-description">
+                    Key skills acquired including NLP proficiency, algorithmic thinking, and AI agent design.
+                </p>
+            </a>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h3 class="info-title">
+                <i class="fas fa-info-circle" style="color: #0f62fe;"></i>
+                Presentation Information
+            </h3>
+            <ul class="info-list">
+                <li>
+                    <i class="fas fa-desktop"></i>
+                    <span>Optimized for <strong>1280×720</strong> display resolution</span>
+                </li>
+                <li>
+                    <i class="fas fa-mouse-pointer"></i>
+                    <span>Interactive cards with <strong>hover effects</strong> and smooth animations</span>
+                </li>
+                <li>
+                    <i class="fas fa-palette"></i>
+                    <span>IBM Carbon-inspired design with <strong>dark theme</strong> aesthetics</span>
+                </li>
+                <li>
+                    <i class="fas fa-arrow-right"></i>
+                    <span>Click any card above to view the corresponding slide</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p class="mono-font">
+                <span class="pulse-dot"></span>
+                Presentation Ready • Winter 2024-25
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

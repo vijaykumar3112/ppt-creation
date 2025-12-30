@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Problem Statement & Use Case</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #161616;
+            color: #f4f4f4;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 40px;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #161616 0%, #1a1a2e 100%);
+        }
+
+        .mono-font {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .ibm-stripe {
+            width: 60px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b 0%, #ee5a6f 100%);
+            margin-bottom: 16px;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.08;
+            pointer-events: none;
+            display: grid;
+            grid-template-columns: repeat(20, 1fr);
+            grid-template-rows: repeat(12, 1fr);
+        }
+
+        .bg-grid-cell {
+            border: 0.5px solid #525252;
+        }
+
+        .gradient-orb {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.12) 0%, transparent 70%);
+            filter: blur(60px);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-30px, 30px);
+            }
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(238, 90, 111, 0.05) 100%);
+            border: 2px solid rgba(255, 107, 107, 0.3);
+            padding: 24px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .problem-card:hover {
+            border-color: #ff6b6b;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 107, 107, 0.2);
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, rgba(66, 190, 101, 0.1) 0%, rgba(15, 98, 254, 0.05) 100%);
+            border: 2px solid rgba(66, 190, 101, 0.3);
+            padding: 24px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .solution-card:hover {
+            border-color: #42be65;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(66, 190, 101, 0.2);
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #42be65 0%, #0f62fe 100%);
+        }
+
+        .icon-badge {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(255, 107, 107, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #ff6b6b;
+            font-size: 1.25rem;
+            border: 2px solid rgba(255, 107, 107, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .solution-card .icon-badge {
+            background-color: rgba(66, 190, 101, 0.15);
+            color: #42be65;
+            border-color: rgba(66, 190, 101, 0.3);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-icon {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(15, 98, 254, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            color: #78a9ff;
+            font-size: 0.8rem;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 24px;
+            right: 48px;
+            font-family: 'IBM Plex Mono', monospace;
+            color: #525252;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background Elements -->
+        <div class="bg-grid">
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+            <div class="bg-grid-cell"></div>
+        </div>
+        <div class="gradient-orb" style="top: -150px; right: -100px;"></div>
+
+        <!-- Content -->
+        <div class="z-10 relative flex flex-col h-full">
+            <!-- Header -->
+            <div class="mb-6">
+                <div class="ibm-stripe"></div>
+                <h1 class="text-4xl font-bold mb-2">Problem Statement & Use Case</h1>
+                <p class="text-gray-400 text-lg mono-font">Identifying the Challenge & Proposing the Solution</p>
+            </div>
+
+            <!-- Problem Section -->
+            <div class="problem-card">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-4 mb-2">
+                            <div class="icon-badge mb-0">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white">The Problem</h2>
+                        </div>
+                        <p class="text-gray-300 text-lg leading-relaxed">
+                            HR departments face <span class="text-red-400 font-semibold">"recruiter fatigue"</span> when
+                            screening hundreds of resumes,
+                            leading to inconsistent evaluations and potential bias.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <div class="text-xs text-gray-500 mono-font">Time Lost</div>
+                            <div class="text-white font-bold">Hours/Day</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-balance-scale"></i></div>
+                        <div>
+                            <div class="text-xs text-gray-500 mono-font">Consistency</div>
+                            <div class="text-white font-bold">Variable</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-user-slash"></i></div>
+                        <div>
+                            <div class="text-xs text-gray-500 mono-font">Bias Risk</div>
+                            <div class="text-white font-bold">High</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution Section -->
+            <div class="grid grid-cols-2 gap-6 flex-1">
+                <div class="solution-card">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="icon-badge mb-0">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-white">The Use Case</h2>
+                    </div>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        An <span class="text-green-400 font-semibold">AI-powered Resume Analyzer</span> agent that
+                        automates
+                        the initial screening phase by ranking candidates against specific job descriptions.
+                    </p>
+                </div>
+
+                <div class="solution-card">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="icon-badge mb-0">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-white">Objective</h2>
+                    </div>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        To provide an <span class="text-blue-400 font-semibold">objective, data-driven compatibility
+                            score</span>
+                        that identifies high-potential candidates instantly.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-4 pt-4 border-t border-gray-800 flex justify-between items-center">
+                <div class="flex items-center text-gray-500 text-xs mono-font">
+                    <span class="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></span>
+                    PROBLEM ANALYSIS: COMPLETE
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide Number -->
+        <div class="slide-number">02 / 06</div>
+    </div>
+</body>
+
+</html>
